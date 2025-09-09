@@ -1,0 +1,79 @@
+.vscode/**
+.vscode-test/**
+src/**
+.gitignore
+.yarnrc
+webpack.config.js
+webpack.config.ts
+**/*.ts
+**/*.map
+**/*.tsbuildinfo
+
+# Dependencies
+node_modules/**
+**/node_modules/**
+!node_modules/vscode-jsonrpc/**
+!node_modules/vscode-languageclient/**
+!node_modules/vscode-languageserver/**
+!node_modules/vscode-languageserver-protocol/**
+!node_modules/vscode-languageserver-types/**
+!node_modules/sax/**
+!node_modules/vscode-extension-telemetry/**
+
+# Optional dependencies
+!node_modules/@types/**
+!node_modules/fsevents/**
+
+# Build artifacts
+dist/**
+build/**
+
+# Logs
+*.log
+logs/**
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+
+# Dependency directories
+node_modules/
+jspm_packages/
+
+# Optional npm cache directory
+.npm
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# dotenv environment variables file
+.env
+
+# IDE files
+.vscode/settings.json
+.idea/**
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Test files
+test/**
+**/*.test.js
+**/*.spec.js

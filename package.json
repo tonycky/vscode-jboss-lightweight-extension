@@ -1,0 +1,146 @@
+{
+  "name": "jboss-vscode-extension",
+  "displayName": "JBoss Server Manager",
+  "description": "VS Code extension for managing JBoss servers",
+  "version": "0.0.1",
+  "publisher": "tonycky",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/jboss-vscode-extension"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:jbossServerManager",
+    "onCommand:jboss.start",
+    "onCommand:jboss.stop",
+    "onCommand:jboss.showLogs",
+    "onCommand:jboss.validate",
+    "onCommand:jboss.showTunedStandaloneConf"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "jboss.start",
+        "title": "Start JBoss Server",
+        "icon": "$(play)"
+      },
+      {
+        "command": "jboss.stop",
+        "title": "Stop JBoss Server",
+        "icon": "$(stop)"
+      },
+      {
+        "command": "jboss.showLogs",
+        "title": "Show JBoss Logs",
+        "icon": "$(output)"
+      },
+      {
+        "command": "jboss.validate",
+        "title": "Validate JBoss Configuration",
+        "icon": "$(check)"
+      },
+      {
+        "command": "jboss.showTunedStandaloneConf",
+        "title": "Show Tuned standalone.conf",
+        "icon": "$(file-text)"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "jbossServerManager",
+          "name": "JBoss Server",
+          "icon": "$(server)",
+          "contextualTitle": "JBoss Server Manager"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "jboss.start",
+          "when": "view == jbossServerManager",
+          "group": "navigation@1"
+        },
+        {
+          "command": "jboss.stop",
+          "when": "view == jbossServerManager",
+          "group": "navigation@2"
+        },
+        {
+          "command": "jboss.showLogs",
+          "when": "view == jbossServerManager",
+          "group": "navigation@3"
+        },
+        {
+          "command": "jboss.validate",
+          "when": "view == jbossServerManager",
+          "group": "navigation@4"
+        },
+        {
+          "command": "jboss.showTunedStandaloneConf",
+          "when": "view == jbossServerManager",
+          "group": "navigation@6"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "JBoss Server Manager",
+      "properties": {
+        "jboss.home": {
+          "type": "string",
+          "default": "",
+          "description": "Path to JBoss installation directory"
+        },
+        "jboss.jdk": {
+          "type": "string",
+          "default": "",
+          "description": "Path to JDK installation directory"
+        },
+        "jboss.config": {
+          "type": "string",
+          "default": "standalone.xml",
+          "description": "JBoss configuration file to use (e.g., standalone.xml, standalone-full.xml)"
+        },
+        "jboss.port": {
+          "type": "number",
+          "default": 8080,
+          "description": "JBoss HTTP port"
+        },
+        "jboss.managementPort": {
+          "type": "number",
+          "default": 9990,
+          "description": "JBoss management port"
+        },
+        "jboss.startupTimeout": {
+          "type": "number",
+          "default": 120,
+          "description": "Timeout in seconds for JBoss startup"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./ && npm run copy-assets",
+    "copy-assets": "if not exist out\\views mkdir out\\views && copy src\\views\\optimized-standalone.conf out\\views\\",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.60.0",
+    "@types/node": "14.x",
+    "typescript": "^4.3.2"
+  },
+  "dependencies": {
+    "find-java-home": "^1.2.2",
+    "ps-tree": "^1.2.0"
+  }
+}
