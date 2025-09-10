@@ -2,11 +2,11 @@
   "name": "jboss-vscode-extension",
   "displayName": "JBoss Server Manager",
   "description": "VS Code extension for managing JBoss servers",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "publisher": "tonycky",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-username/jboss-vscode-extension"
+    "url": "https://github.com/tonycky/vscode-jboss-lightweight-extension"
   },
   "engines": {
     "vscode": "^1.75.0"
@@ -20,7 +20,12 @@
     "onCommand:jboss.stop",
     "onCommand:jboss.showLogs",
     "onCommand:jboss.validate",
-    "onCommand:jboss.showTunedStandaloneConf"
+    "onCommand:jboss.showTunedStandaloneConf",
+    "onCommand:jboss.configureHome",
+    "onCommand:jboss.configureJdk",
+    "onCommand:jboss.configureConfig",
+    "onCommand:jboss.configurePort",
+    "onCommand:jboss.configureManagementPort"
   ],
   "main": "./out/extension.js",
   "contributes": {
@@ -49,6 +54,31 @@
         "command": "jboss.showTunedStandaloneConf",
         "title": "Show Tuned standalone.conf",
         "icon": "$(file-text)"
+      },
+      {
+        "command": "jboss.configureHome",
+        "title": "Configure JBoss Home",
+        "icon": "$(folder)"
+      },
+      {
+        "command": "jboss.configureJdk",
+        "title": "Configure JDK Path",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "jboss.configureConfig",
+        "title": "Configure JBoss Config File",
+        "icon": "$(settings)"
+      },
+      {
+        "command": "jboss.configurePort",
+        "title": "Configure HTTP Port",
+        "icon": "$(radio-tower)"
+      },
+      {
+        "command": "jboss.configureManagementPort",
+        "title": "Configure Management Port",
+        "icon": "$(settings)"
       }
     ],
     "views": {
@@ -87,6 +117,33 @@
           "command": "jboss.showTunedStandaloneConf",
           "when": "view == jbossServerManager",
           "group": "navigation@6"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "jboss.configureHome",
+          "when": "view == jbossServerManager",
+          "group": "inline"
+        },
+        {
+          "command": "jboss.configureJdk",
+          "when": "view == jbossServerManager",
+          "group": "inline"
+        },
+        {
+          "command": "jboss.configureConfig",
+          "when": "view == jbossServerManager",
+          "group": "inline"
+        },
+        {
+          "command": "jboss.configurePort",
+          "when": "view == jbossServerManager",
+          "group": "inline"
+        },
+        {
+          "command": "jboss.configureManagementPort",
+          "when": "view == jbossServerManager",
+          "group": "inline"
         }
       ]
     },

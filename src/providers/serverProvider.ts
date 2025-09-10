@@ -78,35 +78,40 @@ export class JBossServerProvider implements vscode.TreeDataProvider<ServerItem> 
             'JBoss Home',
             jbossHome || 'Not configured',
             vscode.TreeItemCollapsibleState.None,
-            jbossHome ? 'file' : 'warning'
+            jbossHome ? 'file' : 'warning',
+            'jboss.configureHome'
         ));
 
         items.push(new ServerItem(
             'JDK Path',
             jdkPath || 'Not configured',
             vscode.TreeItemCollapsibleState.None,
-            jdkPath ? 'tools' : 'warning'
+            jdkPath ? 'tools' : 'warning',
+            'jboss.configureJdk'
         ));
 
         items.push(new ServerItem(
             'Configuration',
             configFile,
             vscode.TreeItemCollapsibleState.None,
-            'settings'
+            'settings',
+            'jboss.configureConfig'
         ));
 
         items.push(new ServerItem(
             'HTTP Port',
             port.toString(),
             vscode.TreeItemCollapsibleState.None,
-            'radio-tower'
+            'radio-tower',
+            'jboss.configurePort'
         ));
 
         items.push(new ServerItem(
             'Management Port',
             managementPort.toString(),
             vscode.TreeItemCollapsibleState.None,
-            'settings'
+            'settings',
+            'jboss.configureManagementPort'
         ));
 
         // Server URL (if running)
@@ -128,7 +133,8 @@ class ServerItem extends vscode.TreeItem {
         public override readonly label: string,
         public override readonly description: string,
         public override readonly collapsibleState: vscode.TreeItemCollapsibleState,
-        iconName?: string
+        iconName?: string,
+        public readonly commandId?: string
     ) {
         super(label, collapsibleState);
         this.tooltip = `${label}: ${description}`;
@@ -137,6 +143,15 @@ class ServerItem extends vscode.TreeItem {
             if (iconName === 'file' || iconName === 'warning' || iconName === 'tools' || iconName === 'settings' || iconName === 'radio-tower' || iconName === 'link-external') {
                 this.iconPath = new vscode.ThemeIcon(iconName);
             }
+        }
+
+        // Add command for clickable configuration items
+        if (commandId) {
+            this.command = {
+                command: commandId,
+                title: `Configure ${label}`,
+                arguments: [this.label]
+            };
         }
     }
 }

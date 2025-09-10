@@ -135,6 +135,135 @@ export function activate(context: vscode.ExtensionContext) {
         })
     );
 
+    // Configuration commands
+    context.subscriptions.push(
+        vscode.commands.registerCommand('jboss.configureHome', async () => {
+            const config = vscode.workspace.getConfiguration('jboss');
+            const currentHome = config.get<string>('home');
+
+            const folderUri = await vscode.window.showOpenDialog({
+                canSelectFiles: false,
+                canSelectFolders: true,
+                canSelectMany: false,
+                defaultUri: currentHome ? vscode.Uri.file(currentHome) : undefined,
+                openLabel: 'Select JBoss Home Directory'
+            });
+
+            if (folderUri && folderUri[0]) {
+                const selectedPath = folderUri[0].fsPath;
+                await config.update('home', selectedPath, vscode.ConfigurationTarget.Workspace);
+                vscode.window.showInformationMessage(`JBoss Home set to: ${selectedPath}`);
+                serverProvider.refresh();
+            }
+        })
+    );
+
+    context.subscriptions.push(
+        vscode.commands.registerCommand('jboss.configureJdk', async () => {
+            const config = vscode.workspace.getConfiguration('jboss');
+            const currentJdk = config.get<string>('jdk');
+
+            const folderUri = await vscode.window.showOpenDialog({
+                canSelectFiles: false,
+                canSelectFolders: true,
+                canSelectMany: false,
+                defaultUri: currentJdk ? vscode.Uri.file(currentJdk) : undefined,
+                openLabel: 'Select JDK Directory'
+            });
+
+            if (folderUri && folderUri[0]) {
+                const selectedPath = folderUri[0].fsPath;
+                await config.update('jdk', selectedPath, vscode.ConfigurationTarget.Workspace);
+                vscode.window.showInformationMessage(`JDK Path set to: ${selectedPath}`);
+                serverProvider.refresh();
+            }
+        })
+    );
+
+    context.subscriptions.push(
+        vscode.commands.registerCommand('jboss.configureConfig', async () => {
+            const config = vscode.workspace.getConfiguration('jboss');
+            const jbossHome = config.get<string>('home');
+            let defaultUri: vscode.Uri | undefined;
+
+            if (jbossHome) {
+                defaultUri = vscode.Uri.file(path.join(jbossHome, 'standalone', 'configuration'));
+            }
+
+            const fileUri = await vscode.window.showOpenDialog({
+                canSelectFiles: true,
+                canSelectFolders: false,
+                canSelectMany: false,
+                defaultUri: defaultUri,
+                filters: {
+                    'XML files': ['xml'],
+                    'All files': ['*']
+                },
+                openLabel: 'Select JBoss Configuration File'
+            });
+
+            if (fileUri && fileUri[0]) {
+                const selectedPath = fileUri[0].fsPath;
+                const configFileName = path.basename(selectedPath);
+                await config.update('config', configFileName, vscode.ConfigurationTarget.Workspace);
+                vscode.window.showInformationMessage(`Configuration file set to: ${configFileName}`);
+                serverProvider.refresh();
+            }
+        })
+    );
+
+    context.subscriptions.push(
+        vscode.commands.registerCommand('jboss.configurePort', async () => {
+            const config = vscode.workspace.getConfiguration('jboss');
+            const currentPort = config.get<number>('port') || 8080;
+
+            const portString = await vscode.window.showInputBox({
+                prompt: 'Enter JBoss HTTP Port',
+                value: currentPort.toString(),
+                validateInput: (value) => {
+                    const port = parseInt(value);
+                    if (isNaN(port) || port < 1 || port > 65535) {
+                        return 'Please enter a valid port number (1-65535)';
+                    }
+                    return null;
+                }
+            });
+
+            if (portString) {
+                const port = parseInt(portString);
+                await config.update('port', port, vscode.ConfigurationTarget.Workspace);
+                vscode.window.showInformationMessage(`HTTP Port set to: ${port}`);
+                serverProvider.refresh();
+            }
+        })
+    );
+
+    context.subscriptions.push(
+        vscode.commands.registerCommand('jboss.configureManagementPort', async () => {
+            const config = vscode.workspace.getConfiguration('jboss');
+            const currentPort = config.get<number>('managementPort') || 9990;
+
+            const portString = await vscode.window.showInputBox({
+                prompt: 'Enter JBoss Management Port',
+                value: currentPort.toString(),
+                validateInput: (value) => {
+                    const port = parseInt(value);
+                    if (isNaN(port) || port < 1 || port > 65535) {
+                        return 'Please enter a valid port number (1-65535)';
+                    }
+                    return null;
+                }
+            });
+
+            if (portString) {
+                const port = parseInt(portString);
+                await config.update('managementPort', port, vscode.ConfigurationTarget.Workspace);
+                vscode.window.showInformationMessage(`Management Port set to: ${port}`);
+                serverProvider.refresh();
+            }
+        })
+    );
+
 
     // Watch for configuration changes
     context.subscriptions.push(
