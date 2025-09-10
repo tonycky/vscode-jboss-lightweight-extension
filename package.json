@@ -2,7 +2,7 @@
   "name": "jboss-vscode-extension",
   "displayName": "JBoss Server Manager",
   "description": "VS Code extension for managing JBoss servers",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "publisher": "tonycky",
   "repository": {
     "type": "git",

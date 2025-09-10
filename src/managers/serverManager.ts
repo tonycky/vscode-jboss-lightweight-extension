@@ -13,12 +13,7 @@ export class JBossServerManager {
     private onLogOutput?: (output: string) => void;
 
     constructor() {
-        // Set up periodic health check
-        setInterval(() => {
-            if (this.status === 'running') {
-                this.checkServerHealth();
-            }
-        }, 5000);
+        // Health check removed
     }
 
     public getServerStatus(): ServerStatus {
@@ -485,63 +480,6 @@ cd /d "${config.jbossHome}"
         }
         this.status = 'stopped';
         this.onStatusChange?.(this.status);
-    }
-
-    private checkServerHealth(): void {
-        // Skip health check if server is not supposed to be running
-        if (this.status !== 'running') {
-            return;
-        }
-
-        const config = vscode.workspace.getConfiguration('jboss');
-        const port = config.get<number>('port') || 8080;
-        const managementPort = config.get<number>('managementPort') || 9990;
-
-        // Check if the process is still alive first
-        if (this.serverProcess && !this.serverProcess.killed) {
-            // Process is still running, do HTTP health check
-            this.checkHttpHealth(port);
-        } else if (this.status === 'running') {
-            // Process is dead but status says running - update status
-            this.logOutput('JBoss process not found - server may have crashed\n');
-            this.status = 'stopped';
-            this.onStatusChange?.(this.status);
-        }
-    }
-
-    private checkHttpHealth(port: number): void {
-        const http = require('http');
-
-        const options = {
-            hostname: 'localhost',
-            port: port,
-            path: '/',
-            method: 'GET',
-            timeout: 5000
-        };
-
-        const req = http.request(options, (res: any) => {
-            // If we get any response, server is likely running
-            req.destroy();
-        });
-
-        req.on('error', (err: Error) => {
-            // Connection failed - but this might be temporary
-            // Only mark as stopped if we've had multiple failures
-            if (this.status === 'running') {
-                this.logOutput(`HTTP health check failed: ${err.message}\n`);
-                // Don't immediately mark as stopped - JBoss might be slow to respond
-            }
-        });
-
-        req.on('timeout', () => {
-            req.destroy();
-            if (this.status === 'running') {
-                this.logOutput('HTTP health check timeout\n');
-            }
-        });
-
-        req.end();
     }
 
     private logOutput(output: string): void {
